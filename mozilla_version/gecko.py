@@ -323,7 +323,7 @@ class GeckoVersion(ShipItVersion):
 
     @classmethod
     def parse(cls, version_string):
-        """Construct a Gecko version or raise VersionParseError for an invalid string."""
+        """Parse a Gecko version, raising VersionParseError for invalid strings."""
         return super().parse(
             version_string, regex_groups=cls._BOOLEANS_NOT_INFERRED_BY_NUMBERS
         )

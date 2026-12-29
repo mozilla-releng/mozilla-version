@@ -1,6 +1,12 @@
 import pytest
 
-from mozilla_version.errors import PatternNotMatchedError
+from mozilla_version.errors import (
+    MissingFieldError,
+    NoVersionTypeError,
+    PatternNotMatchedError,
+    TooManyTypesError,
+    VersionParseError,
+)
 from mozilla_version.gecko import FirefoxVersion
 from mozilla_version.version import BaseVersion
 
@@ -40,20 +46,11 @@ def test_pattern_not_matched_error_changes_its_error_message(
     ),
 )
 def test_parse_errors_have_a_common_type(version_class, version_string):
-    from mozilla_version.errors import VersionParseError
-
     with pytest.raises(VersionParseError):
         version_class.parse(version_string)
 
 
 def test_named_version_errors_are_still_value_errors():
-    from mozilla_version.errors import (
-        MissingFieldError,
-        NoVersionTypeError,
-        TooManyTypesError,
-        VersionParseError,
-    )
-
     for error_type in (
         PatternNotMatchedError,
         MissingFieldError,
