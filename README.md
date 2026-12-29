@@ -15,6 +15,10 @@ Hence, `mozilla-version` is an attempt to become the source of truth when a piec
 
 Want to use `mozilla-version`? Here's how: https://mozilla-version.readthedocs.io/en/latest/
 
+When parsing a version string, catch `mozilla_version.errors.VersionParseError`
+to handle invalid versions. Specific errors such as `PatternNotMatchedError`
+are subclasses of `VersionParseError`, which is itself a `ValueError`.
+
 ## Get the code
 
 Just install it from pip:
