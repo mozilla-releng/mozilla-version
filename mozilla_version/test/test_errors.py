@@ -50,6 +50,20 @@ def test_parse_errors_have_a_common_type(version_class, version_string):
         version_class.parse(version_string)
 
 
+def test_parse_type_error_propagates():
+    with pytest.raises(TypeError):
+        BaseVersion.parse(None)
+
+
+def test_parse_error_names_the_input_and_keeps_the_cause():
+    with pytest.raises(
+        VersionParseError, match=r'^"84\.0b0" is not a valid version:'
+    ) as exc_info:
+        FirefoxVersion.parse("84.0b0")
+
+    assert type(exc_info.value.__cause__) is ValueError
+
+
 def test_named_version_errors_are_still_value_errors():
     for error_type in (
         PatternNotMatchedError,

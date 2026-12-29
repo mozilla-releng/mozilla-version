@@ -107,6 +107,8 @@ class GeckoVersion(ShipItVersion):
         MissingFieldError: if a mandatory field is missing in the string. Mandatory
             fields are `major_number` and `minor_number`
         ValueError: if an integer can't be cast or is not (strictly) positive
+            during direct construction
+        VersionParseError: if parse() cannot construct a version from its input
         TooManyTypesError: if the string matches more than 1 `VersionType`
         NoVersionTypeError: if the string matches none.
 

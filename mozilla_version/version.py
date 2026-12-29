@@ -69,7 +69,9 @@ class BaseVersion:
         except VersionParseError:
             raise
         except ValueError as exc:
-            raise VersionParseError(str(exc)) from exc
+            raise VersionParseError(
+                f'"{version_string}" is not a valid version: {exc}'
+            ) from exc
 
     def __str__(self):
         """Implement string representation.
