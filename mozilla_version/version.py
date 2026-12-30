@@ -6,7 +6,11 @@ from enum import Enum
 
 import attr
 
-from mozilla_version.errors import MissingFieldError, PatternNotMatchedError
+from mozilla_version.errors import (
+    MissingFieldError,
+    PatternNotMatchedError,
+    VersionParseError,
+)
 from mozilla_version.parser import (
     does_regex_have_group,
     get_value_matched_by_regex,
@@ -37,7 +41,7 @@ class BaseVersion:
 
     @classmethod
     def parse(cls, version_string, regex_groups=()):
-        """Construct an object representing a valid version number."""
+        """Construct a version, raising VersionParseError for invalid input strings."""
         regex_matches = cls._VALID_ENOUGH_VERSION_PATTERN.match(version_string)
 
         if regex_matches is None:
@@ -60,7 +64,14 @@ class BaseVersion:
         for regex_group in regex_groups:
             kwargs[regex_group] = does_regex_have_group(regex_matches, regex_group)
 
-        return cls(**kwargs)
+        try:
+            return cls(**kwargs)
+        except VersionParseError:
+            raise
+        except ValueError as exc:
+            raise VersionParseError(
+                f'"{version_string}" is not a valid version: {exc}'
+            ) from exc
 
     def __str__(self):
         """Implement string representation.

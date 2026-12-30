@@ -78,7 +78,8 @@ class BalrogReleaseName:
         MissingFieldError: if a mandatory field is missing in the string. Mandatory
             fields are
             `product`, `major_number`, `minor_number`, and `build_number`
-        ValueError: if an integer can't be cast or is not (strictly) positive
+        VersionParseError: if an integer in a release name can't be cast or is not
+            (strictly) positive
         TooManyTypesError: if the string matches more than 1 `VersionType`
         NoVersionTypeError: if the string matches none.
 

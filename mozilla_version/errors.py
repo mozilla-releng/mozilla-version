@@ -1,7 +1,11 @@
 """Defines all errors reported by mozilla-version."""
 
 
-class PatternNotMatchedError(ValueError):
+class VersionParseError(ValueError):
+    """Common error type for version strings that cannot be parsed."""
+
+
+class PatternNotMatchedError(VersionParseError):
     """Error when a string doesn't match an expected pattern.
 
     Args:
@@ -24,7 +28,7 @@ class PatternNotMatchedError(ValueError):
         super().__init__(message)
 
 
-class NoVersionTypeError(ValueError):
+class NoVersionTypeError(VersionParseError):
     """Error when `version_string` matched the pattern, but was unable to find its type.
 
     Args:
@@ -40,7 +44,7 @@ class NoVersionTypeError(ValueError):
         )
 
 
-class MissingFieldError(ValueError):
+class MissingFieldError(VersionParseError):
     """Error when `version_string` lacks an expected field.
 
     Args:
@@ -55,7 +59,7 @@ class MissingFieldError(ValueError):
         )
 
 
-class TooManyTypesError(ValueError):
+class TooManyTypesError(VersionParseError):
     """Error when `version_string` has too many types.
 
     Args:
